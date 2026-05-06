@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Tabuada do 7</title>
+
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+}
+
+table {
+    margin: 20px auto;
+    border-collapse: collapse;
+}
+
+td, th {
+    border: 1px solid black;
+    padding: 10px;
+}
+
+.acerto {
+    color: green;
+    font-weight: bold;
+}
+
+.erro {
+    color: red;
+    font-weight: bold;
+}
+</style>
+
+<script>
+let atual = 0;
+let resultados = [];
+
+function verificar() {
+    let resposta = parseInt(document.getElementById("resposta").value);
+    let correto = atual * 7;
+
+    let status = resposta === correto;
+
+    resultados.push({
+        conta: atual + " x 7",
+        resposta: resposta,
+        correto: correto,
+        status: status
+    });
+
+    atual++;
+    document.getElementById("resposta").value = "";
+
+    atualizarTela();
+}
+
+function atualizarTela() {
+    let div = document.getElementById("tabela");
+
+    let html = "<table>";
+    html += "<tr><th>Conta</th><th>Resposta</th><th>Status</th></tr>";
+
+    resultados.forEach(function(item) {
+        html += "<tr>";
+        html += "<td>" + item.conta + "</td>";
+        html += "<td>" + item.resposta + "</td>";
+
+        if (item.status) {
+            html += "<td class='acerto'>✔</td>";
+        } else {
+            html += "<td class='erro'>✖</td>";
+        }
+
+        html += "</tr>";
+    });
+
+    html += "</table>";
+
+    div.innerHTML = html;
+
+    if (atual <= 10) {
+        document.getElementById("pergunta").innerHTML =
+            atual + " x 7 = ?";
+    } else {
+        document.getElementById("pergunta").innerHTML =
+            "Fim!";
+    }
+}
+
+window.onload = function() {
+    atualizarTela();
+};
+</script>
+
+</head>
+
+<body>
+
+<h2>Tabuada do 7</h2>
+
+<p id="pergunta"></p>
+
+<input type="number" id="resposta">
+<button onclick="verificar()">Responder</button>
+
+<div id="tabela"></div>
+
+</body>
+</html>
